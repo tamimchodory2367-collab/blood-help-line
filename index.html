@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>DARK CYBER W4 BLOOD HELP LINE BANGLADESH</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html, body { 
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            background-color: #f8fafc; 
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        .fade-in { animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .splash-screen { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column; 
+            z-index: 100; 
+            transition: opacity 0.3s ease; 
+        }
+        
+        .loader { 
+            border: 3px solid #f3f3f3; 
+            border-radius: 50%; 
+            border-top: 3px solid #DC2626; 
+            width: 20px; 
+            height: 20px; 
+            animation: spin 1s linear infinite; 
+            display: none; 
+        }
+        .loader.inline-block { display: inline-block; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .modal-enter { animation: slideUp 0.2s ease-out forwards; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        .safe-pb {
+            padding-bottom: calc(1.2rem + env(safe-area-inset-bottom));
+        }
+        .safe-pt {
+            padding-top: calc(1rem + env(safe-area-inset-top));
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    
+    <!-- MAIN CONTAINER -->
+    <div class="w-full h-full relative overflow-hidden flex flex-col bg-slate-50">
+
+        <!-- 1. SPLASH SCREEN -->
+        <div id="splash" class="splash-screen">
+            <div class="text-white text-7xl mb-4 animate-bounce"><i class="fa-solid fa-droplet text-red-100"></i></div>
+            <h1 class="text-white text-3xl font-black tracking-wider text-center px-4">DARK CYBER W4</h1>
+            <p class="text-white opacity-90 text-sm mt-2 text-center px-4 tracking-widest uppercase">Blood Help Line BD</p>
+            <div class="loader inline-block border-white border-t-rose-500 mt-6" id="splash-spinner"></div>
+            <div id="connection-error" class="hidden text-white text-xs bg-red-600/90 px-4 py-3 rounded-2xl mt-5 text-center mx-5 max-w-xs shadow-md border border-red-500/30">
+                <i class="fa-solid fa-wifi-slash mr-2 text-base animate-pulse"></i> দয়া করে ইন্টারনেট সংযোগ চালু করে আবার চেষ্টা করুন
+            </div>
+        </div>
+
+        <!-- 2. AUTHENTICATION PAGE -->
+        <div id="auth-page" class="hidden h-full w-full flex items-center justify-center bg-slate-50 p-5 absolute inset-0 z-40 overflow-y-auto">
+            <div class="bg-white w-full max-w-md p-6 rounded-3xl shadow-xl border border-slate-100 my-auto">
+                <div class="text-center mb-6">
+                    <i class="fa-solid fa-heart-pulse text-rose-600 text-5xl mb-2"></i>
+                    <h2 class="text-2xl font-black text-slate-850">Blood Helpline</h2>
+                    <p class="text-slate-500 text-xs mt-1">Sign in to search donors and save lives</p>
+                </div>
+
+                <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
+                    <button onclick="showAuthForm('login')" id="tab-login" class="flex-1 py-2.5 rounded-lg text-xs font-bold bg-white shadow text-rose-600 transition">লগইন</button>
+                    <button onclick="showAuthForm('register')" id="tab-register" class="flex-1 py-2.5 rounded-lg text-xs font-bold text-slate-500 transition">নিবন্ধন</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-4">
+                    <input type="email" id="login-email" placeholder="ইমেইল এড্রেস" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm transition">
+                    <input type="password" id="login-pass" placeholder="পাসওয়ার্ড" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm transition">
+                    <button type="button" onclick="handleLogin()" id="btn-login" class="w-full bg-rose-600 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-rose-200 hover:bg-rose-700 flex justify-center items-center transition active:scale-95 text-sm">
+                        <span>লগইন করুন</span>
+                        <div class="loader ml-2" id="login-loader"></div>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="space-y-3 hidden">
+                    <input type="text" id="reg-name" placeholder="আপনার সম্পূর্ণ নাম" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <input type="email" id="reg-email" placeholder="ইমেইল এড্রেস" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <input type="tel" id="reg-phone" placeholder="মোবাইল নাম্বার" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <input type="number" id="reg-age" placeholder="বয়স (Age)" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <input type="password" id="reg-pass" placeholder="নতুন পাসওয়ার্ড তৈরি করুন" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    
+                    <div class="flex gap-2">
+                        <select id="reg-blood" class="w-1/2 p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <option value="">রক্তের গ্রুপ</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                        <select id="reg-role" class="w-1/2 p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <option value="donor">রক্তদাতা (Donor)</option>
+                            <option value="receiver">গ্রহীতা (Receiver)</option>
+                        </select>
+                    </div>
+
+                    <select id="reg-district" class="district-select w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <option value="" disabled selected>আপনার জেলা সিলেক্ট করুন</option>
+                    </select>
+                    
+                    <button type="button" onclick="handleRegister()" id="btn-reg" class="w-full bg-rose-600 text-white py-3 rounded-xl font-bold shadow-lg hover:bg-rose-700 flex justify-center items-center transition active:scale-95 text-sm">
+                        <span>নিবন্ধন সম্পন্ন করুন</span>
+                        <div class="loader ml-2" id="reg-loader"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 3. MAIN USER APP LAYOUT -->
+        <div id="main-app" class="hidden flex-col h-full w-full relative overflow-hidden pb-20 bg-slate-50">
+            
+            <!-- Global Header -->
+            <div id="global-header" class="bg-white px-4 py-3.5 shadow-sm flex justify-between items-center z-20 shrink-0 border-b border-slate-100 safe-pt w-full">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-droplet text-rose-600 text-xl animate-pulse"></i>
+                    <h1 class="font-bold text-xs text-slate-800 leading-none">DARK CYBER W4 BLOOD HELPLINE</h1>
+                </div>
+                <div class="relative cursor-pointer p-1" onclick="navTo('page-notifications')">
+                    <i class="fa-solid fa-bell text-slate-600 text-lg hover:text-rose-600 transition"></i>
+                    <div id="notif-badge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-rose-600 rounded-full border-2 border-white"></div>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div id="content-area" class="flex-1 overflow-hidden relative bg-slate-50 w-full">
+                
+                <!-- HOME PAGE -->
+                <div id="page-home" class="h-full overflow-y-auto fade-in pb-28 bg-slate-50 relative w-full">
+                    <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-rose-50 to-transparent pointer-events-none"></div>
+                    <div class="px-5 pt-5 relative z-10 w-full">
+                        
+                        <!-- ADSTERRA BANNER AD PLACE (TOP OF HOME PAGE WELCOME CARD) -->
+                        <div class="w-full flex flex-col items-center justify-center mb-5 py-2 bg-white rounded-2xl border border-dashed border-slate-200">
+                            <span class="text-[9px] text-slate-400 tracking-wider mb-1">Sponsored Advertisement</span>
+                            <div class="w-[300px] h-[250px] overflow-hidden flex items-center justify-center rounded-lg bg-slate-50">
+                                <script>
+                                  atOptions = {
+                                    'key' : 'f955ed39a3cf455cca37e214225ac66d',
+                                    'format' : 'iframe',
+                                    'height' : 250,
+                                    'width' : 300,
+                                    'params' : {}
+                                  };
+                                </script>
+                                <script src="https://www.highperformanceformat.com/f955ed39a3cf455cca37e214225ac66d/invoke.js"></script>
+                            </div>
+                        </div>
+
+                        <!-- Welcome Banner Card -->
+                        <div class="bg-gradient-to-br from-rose-600 to-red-700 rounded-3xl p-5 text-white shadow-xl shadow-red-200 relative overflow-hidden mb-5 group w-full">
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white opacity-10 rounded-full blur-2xl"></div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-red-100 text-xs font-medium mb-0.5">স্বাগতম,</p>
+                                        <h2 class="text-2xl font-black tracking-tight"><span id="user-name-display">ব্যবহারকারী</span>!</h2>
+                                    </div>
+                                    <div class="bg-white/20 backdrop-blur-md w-9 h-9 flex items-center justify-center rounded-full">
+                                        <i class="fa-solid fa-droplet text-white animate-bounce"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-red-50 mt-2 leading-relaxed font-light opacity-95">
+                                    আপনার অ্যাকাউন্টটি সক্রিয় রয়েছে। আজই একটি প্রাণ বাঁচাতে সাহায্য করুন।
+                                </p>
+                                <div class="mt-5 flex gap-2.5">
+                                    <button onclick="navTo('page-request')" class="flex-1 bg-white text-red-600 px-3 py-2.5 rounded-xl text-xs font-bold shadow-md hover:bg-gray-50 transition transform active:scale-95 flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-plus"></i> রক্তের আবেদন
+                                    </button>
+                                    <button onclick="navTo('page-search')" class="flex-1 bg-red-800/30 text-white px-3 py-2.5 rounded-xl text-xs font-bold border border-white/20 hover:bg-red-800/50 transition transform active:scale-95 flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-magnifying-glass"></i> রক্তদাতা খুঁজুন
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DONOR LIST BANNER -->
+                        <div onclick="navTo('page-search')" class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-2xl p-4.5 text-white shadow-lg mb-6 flex justify-between items-center active:scale-95 transition cursor-pointer relative overflow-hidden border border-emerald-100">
+                            <div class="absolute -right-6 -bottom-6 w-20 h-20 bg-white/10 rounded-full blur-md"></div>
+                            <div class="relative z-10 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-address-book"></i></div>
+                                <div>
+                                    <h3 class="font-extrabold text-sm tracking-wide">Donor List (রক্তদাতা তালিকা)</h3>
+                                    <p class="text-[10px] text-teal-100 mt-1">রিয়েল-টাইম লাইভ রক্তদাতা ডিরেক্টরি</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-arrow-right text-xl text-white/80 shrink-0"></i>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-4 px-1 w-full">
+                            <h3 class="font-bold text-slate-800 text-base tracking-wide border-l-4 border-rose-500 pl-2">ড্যাশবোর্ড</h3>
+                            <span class="text-[10px] font-semibold bg-slate-200 text-slate-500 px-2 py-0.5 rounded-full">V 1.1</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3.5 mb-6 w-full">
+                            <div onclick="navTo('page-feed')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 active:scale-95 transition cursor-pointer relative overflow-hidden">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-2.5"><i class="fa-solid fa-rss"></i></div>
+                                <span class="font-bold text-slate-700 text-xs block">Blood Feed</span>
+                                <span class="text-[9px] text-gray-400">লাইভ রক্তদান পোস্ট</span>
+                            </div>
+                            
+                            <div onclick="navToMyRequests()" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 active:scale-95 transition cursor-pointer relative overflow-hidden">
+                                <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg mb-2.5"><i class="fa-solid fa-list-check"></i></div>
+                                <span class="font-bold text-slate-700 text-xs block">My Requests</span>
+                                <span class="text-[9px] text-gray-400">আমার পোস্টগুলো</span>
+                            </div>
+
+                            <div onclick="openModal('benefits-modal')" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 active:scale-95 transition cursor-pointer relative overflow-hidden">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-2.5"><i class="fa-solid fa-heart-circle-check"></i></div>
+                                <span class="font-bold text-slate-700 text-xs block">উপকারিতা</span>
+                                <span class="text-[9px] text-gray-400">রক্তদানের উপকারিতা</span>
+                            </div>
+
+                            <div onclick="openTeamModal()" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 active:scale-95 transition cursor-pointer relative overflow-hidden">
+                                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg mb-2.5"><i class="fa-solid fa-users"></i></div>
+                                <span class="font-bold text-slate-700 text-xs block">স্বেচ্ছাসেবক</span>
+                                <span class="text-[9px] text-gray-400">ফেসবুক গ্রুপ ও পেজ</span>
+                            </div>
+                        </div>
+
+                        <!-- ADSTERRA BANNER AD PLACE (HOME PAGE BOTTOM) -->
+                        <div class="w-full flex flex-col items-center justify-center my-4 py-2 bg-white rounded-2xl border border-dashed border-slate-200">
+                            <span class="text-[9px] text-slate-400 tracking-wider mb-1">Sponsored Advertisement</span>
+                            <div class="w-[300px] h-[250px] overflow-hidden flex items-center justify-center rounded-lg bg-slate-50">
+                                <script>
+                                  atOptions = {
+                                    'key' : 'f955ed39a3cf455cca37e214225ac66d',
+                                    'format' : 'iframe',
+                                    'height' : 250,
+                                    'width' : 300,
+                                    'params' : {}
+                                  };
+                                </script>
+                                <script src="https://www.highperformanceformat.com/f955ed39a3cf455cca37e214225ac66d/invoke.js"></script>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- NOTIFICATIONS PAGE -->
+                <div id="page-notifications" class="hidden h-full flex flex-col fade-in pb-20 w-full">
+                     <div class="bg-white p-4 shadow-sm mb-2 shrink-0 w-full">
+                        <h2 class="font-bold text-lg text-gray-800">রক্তদানের অ্যালার্ট সমূহ</h2>
+                        <p class="text-xs text-gray-500">সকল সক্রিয় জরুরী রক্তদানের আবেদন এখানে পাবেন</p>
+                    </div>
+                    <div id="notification-list" class="p-4 space-y-3 overflow-y-auto flex-1 w-full">
+                        <p class="text-center text-gray-400 mt-10 text-xs">এই মুহূর্তে কোনো সক্রিয় অ্যালার্ট নেই।</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH PAGE (DONOR LIST VIEW) -->
+                <div id="page-search" class="hidden h-full flex flex-col fade-in pb-20 bg-slate-50 w-full">
+                    <div class="bg-rose-600 px-5 pt-4 pb-6 rounded-b-[24px] shadow-lg shrink-0 relative z-10 w-full">
+                        <h2 class="text-white text-center text-lg font-bold mb-4 tracking-wide">সক্রিয় রক্তদাতাদের তালিকা</h2>
+                        <div class="relative mb-3.5">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-rose-500 text-base"></i>
+                            <input type="text" id="search-text" oninput="applyLocalDonorFilters()" placeholder="নাম, নাম্বার অথবা জেলা লিখে খুঁজুন..." class="w-full pl-11 pr-4 py-3 rounded-xl text-xs focus:outline-none shadow-sm text-gray-700 placeholder-gray-400 font-medium">
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="relative w-1/2">
+                                <select id="search-blood" onchange="applyLocalDonorFilters()" class="w-full pl-4 pr-8 py-2.5 rounded-xl text-xs font-bold text-gray-600 focus:outline-none shadow-sm appearance-none bg-white">
+                                    <option value="All">সব গ্রুপ</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                    <option value="O+">O+</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                                <i class="fa-solid fa-caret-down absolute right-3 top-1/2 transform -translate-y-1/2 text-rose-500 pointer-events-none"></i>
+                            </div>
+                            <div class="relative w-1/2">
+                                <select id="search-district" onchange="applyLocalDonorFilters()" class="district-select w-full pl-4 pr-8 py-2.5 rounded-xl text-xs font-bold text-gray-600 focus:outline-none shadow-sm appearance-none bg-white">
+                                    <option value="">সব জেলা</option>
+                                </select>
+                                <i class="fa-solid fa-caret-down absolute right-3 top-1/2 transform -translate-y-1/2 text-rose-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="search-stats" class="px-5 py-3.5 hidden w-full">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-gray-700 text-sm"><span id="total-found">0</span> জন ডোনার তালিকায় আছেন</h3>
+                                <p class="text-green-600 text-[10px] font-medium mt-0.5"><span id="total-available">0</span> জন প্রস্তুত আছেন</p>
+                            </div>
+                            <div class="bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full text-[9px] font-bold border border-rose-100">লাইভ ডাটাবেজ</div>
+                        </div>
+                    </div>
+                    <div id="donors-list" class="space-y-3.5 flex-1 overflow-y-auto px-4 pt-1 pb-20 w-full">
+                        <!-- Filterable dynamic Cards -->
+                    </div>
+                </div>
+
+                <!-- CREATE REQUEST PAGE -->
+                <div id="page-request" class="hidden h-full flex flex-col p-4 fade-in bg-slate-50 w-full">
+                    <h2 class="font-bold text-lg mb-3 text-rose-600">রক্তের জন্য আবেদন</h2>
+                    <div class="flex bg-gray-200 p-1 rounded-xl mb-3 shrink-0">
+                        <button onclick="switchReqTab('new')" id="tab-req-new" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white text-rose-600 shadow transition">নতুন আবেদন</button>
+                        <button onclick="switchReqTab('all')" id="tab-req-all" class="flex-1 py-2 rounded-lg text-xs font-bold text-gray-500 transition">আমার পূর্বের আবেদনসমূহ</button>
+                    </div>
+                    <div id="view-req-new" class="flex-1 overflow-y-auto pb-20 w-full">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm space-y-3 relative w-full">
+                            <div id="edit-mode-banner" class="hidden bg-yellow-50 text-yellow-700 p-2 rounded text-[10px] font-bold flex justify-between items-center">
+                                <span><i class="fa-solid fa-pen-to-square mr-1"></i> পোস্ট এডিট মুড সক্রিয়</span>
+                                <button onclick="cancelEdit()" class="text-red-500 hover:underline">বাতিল করুন</button>
+                            </div>
+                            <div class="bg-red-50 border border-red-100 p-2.5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-bell text-red-600 animate-pulse text-xs"></i><span class="font-bold text-red-700 text-xs">জরুরী রক্তের প্রয়োজন?</span></div>
+                                    <p class="text-[9px] text-red-500 leading-tight mt-0.5">সবাইকে দ্রুত অ্যালার্ট নোটিফিকেশন পাঠানো হবে।</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="req-emergency" class="sr-only peer">
+                                    <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-red-600"></div>
+                                </label>
+                            </div>
+                            <h3 class="font-semibold text-gray-700 text-xs uppercase tracking-wide">রোগীর তথ্যসমূহ নিচে দিন</h3>
+                            <input type="text" id="req-patient" placeholder="রোগীর নাম" class="w-full p-2.5 bg-slate-50 border rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-rose-500">
+                            <input type="text" id="req-problem" placeholder="রোগীর শারীরিক সমস্যা / রোগ" class="w-full p-2.5 bg-slate-50 border rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-rose-500">
+                            <input type="text" id="req-hospital" placeholder="হাসপাতাল / রক্ত সংগ্রহের স্থানের নাম" class="w-full p-2.5 bg-slate-50 border rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-rose-500">
+                            <div class="flex gap-2">
+                                <select id="req-blood" class="w-1/2 p-2.5 bg-slate-50 border rounded-lg text-xs text-gray-650 focus:outline-none focus:ring-1 focus:ring-rose-500">
+                                    <option value="" disabled>রক্তের গ্রুপ</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                    <option value="O+">O+</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                                <input type="date" id="req-date" class="w-1/2 p-2.5 bg-slate-50 border rounded-lg text-xs text-gray-650 focus:outline-none focus:ring-1 focus:ring-rose-500">
+                            </div>
+                            <select id="req-location" class="district-select w-full p-2.5 bg-slate-50 border rounded-lg text-xs text-gray-650 focus:outline-none focus:ring-1 focus:ring-rose-500">
+                                <option value="" disabled selected>রক্তদানের জেলা সিলেক্ট করুন</option>
+                            </select>
+                            <input type="tel" id="req-phone" placeholder="যোগাযোগের মোবাইল নাম্বার" class="w-full p-2.5 bg-slate-50 border rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-rose-500">
+                            <textarea id="req-note" rows="2" placeholder="অতিরিক্ত তথ্য বা নোট (ঐচ্ছিক)" class="w-full p-2.5 bg-slate-50 border rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-rose-500 resize-none"></textarea>
+                            <button onclick="submitRequest()" id="btn-post-req" class="w-full bg-rose-600 text-white py-3 rounded-xl font-bold shadow-lg flex justify-center items-center hover:bg-rose-700 transition">
+                                <span id="btn-post-text">আবেদন পোস্ট করুন</span>
+                                <div class="loader ml-2" id="post-loader"></div>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="view-req-all" class="hidden flex-1 overflow-y-auto pb-20 w-full">
+                        <div id="all-requests-list-view" class="space-y-3 w-full">
+                            <p class="text-center text-gray-400 mt-10 text-xs">আপনার কোনো আবেদন নেই।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEED PAGE -->
+                <div id="page-feed" class="hidden h-full overflow-y-auto p-4 fade-in pb-20 bg-slate-50 w-full">
+                    <div class="flex items-center gap-1.5 mb-3 w-full">
+                        <h2 class="font-bold text-lg text-slate-800">লাইভ রক্তের ফিড</h2>
+                        <span class="w-2 h-2 bg-red-600 rounded-full animate-ping"></span>
+                    </div>
+                    <div id="feed-list" class="space-y-3 w-full mb-4">
+                        <p class="text-center text-gray-400 mt-10 text-xs">লোডিং...</p>
+                    </div>
+
+                    <!-- ADSTERRA BANNER AD PLACE (FEED PAGE BOTTOM) -->
+                    <div class="w-full flex flex-col items-center justify-center my-4 py-2 bg-white rounded-2xl border border-dashed border-slate-200">
+                        <span class="text-[9px] text-slate-400 tracking-wider mb-1">Sponsored Advertisement</span>
+                        <div class="w-[300px] h-[250px] overflow-hidden flex items-center justify-center rounded-lg bg-slate-50">
+                            <script>
+                              atOptions = {
+                                'key' : 'f955ed39a3cf455cca37e214225ac66d',
+                                'format' : 'iframe',
+                                'height' : 250,
+                                'width' : 300,
+                                'params' : {}
+                              };
+                            </script>
+                            <script src="https://www.highperformanceformat.com/f955ed39a3cf455cca37e214225ac66d/invoke.js"></script>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div id="page-profile" class="hidden h-full overflow-y-auto fade-in bg-slate-50 pb-20 w-full">
+                    <div class="bg-rose-600 rounded-b-[32px] pt-4 pb-14 px-5 relative shadow-md w-full">
+                        <div class="flex justify-between items-center mb-3 w-full">
+                            <div class="flex items-center gap-1 text-white"><i class="fa-solid fa-droplet"></i><span class="font-bold text-sm">DARK CYBER W4</span></div>
+                        </div>
+                        <div class="flex items-center gap-4 mt-2">
+                            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center border-2 border-rose-400 shadow-lg relative z-10">
+                                <span id="profile-bg" class="text-rose-600 font-extrabold text-xl tracking-tighter">--</span>
+                            </div>
+                            <div class="text-white">
+                                <h2 class="text-xl font-bold tracking-wide" id="profile-name">Loading...</h2>
+                                <p class="text-xs opacity-90 font-light" id="profile-district">...</p>
+                                <p class="text-[9px] font-bold bg-white text-rose-600 px-2 py-0.5 rounded inline-block mt-1 uppercase tracking-wider" id="profile-role">...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mx-5 -mt-8 bg-white rounded-2xl shadow-md flex py-3.5 relative z-20">
+                        <div class="w-1/2 border-r border-gray-100 flex flex-col items-center justify-center">
+                            <span class="text-xl font-bold text-gray-800" id="profile-donations-count">0</span>
+                            <span class="text-[10px] text-gray-500 font-medium">Donations</span>
+                        </div>
+                        <div class="w-1/2 flex flex-col items-center justify-center">
+                            <span class="text-base font-bold text-green-600" id="status-text">Active</span>
+                            <span class="text-[10px] text-gray-500 font-medium">Status</span>
+                        </div>
+                    </div>
+                    
+                    <div class="px-5 mt-5 space-y-3.5 w-full">
+                        <!-- Dynamic Availability Switch -->
+                        <div class="bg-white p-3.5 rounded-xl shadow-sm flex justify-between items-center">
+                            <div class="font-bold text-gray-700 text-xs">রক্তদানে প্রস্তুত আছেন?</div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="toggle-availability" class="sr-only peer" onchange="toggleAvailability()">
+                                <div class="w-10 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-500"></div>
+                            </label>
+                        </div>
+
+                        <!-- EDIT OWN DATA PANEL -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm space-y-3">
+                            <h3 class="font-bold text-gray-800 text-xs uppercase tracking-wide border-b border-gray-100 pb-2"><i class="fa-solid fa-user-pen mr-1 text-rose-500"></i> প্রোফাইল এডিট করুন</h3>
+                            
+                            <div>
+                                <label class="text-[10px] text-gray-400 block mb-1">রক্তের গ্রুপ পরিবর্তন করুন</label>
+                                <select id="profile-edit-blood" class="w-full p-2 bg-slate-50 border rounded-lg text-xs font-bold text-gray-700">
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                    <option value="O+">O+</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] text-gray-400 block mb-1">বয়স (Age)</label>
+                                    <input type="number" id="profile-edit-age" placeholder="Age" class="w-full p-2 bg-slate-50 border rounded-lg text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 block mb-1">জেলা সিলেক্ট করুন</label>
+                                    <select id="profile-edit-district" class="district-select w-full p-2 bg-slate-50 border rounded-lg text-xs text-gray-700">
+                                        <option value="" disabled selected>District</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="text-[10px] text-gray-400 block mb-1">শেষ রক্তদানের তারিখ</label>
+                                <input type="date" id="profile-edit-lastdate" class="w-full p-2 bg-slate-50 border rounded-lg text-xs text-gray-700">
+                            </div>
+
+                            <button onclick="updateProfileData()" class="w-full bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-lg text-xs font-bold transition flex justify-center items-center gap-1">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> তথ্য সেভ করুন
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                            <button onclick="toggleHistory()" class="w-full p-3.5 flex items-center gap-3 text-left hover:bg-gray-50 transition">
+                                <div class="w-7 h-7 rounded-full bg-rose-50 flex items-center justify-center text-rose-500"><i class="fa-solid fa-clock-rotate-left text-xs"></i></div>
+                                <span class="flex-1 font-bold text-gray-700 text-xs">রক্তদানের ইতিহাস</span>
+                                <i class="fa-solid fa-chevron-right text-gray-400 text-xs transition-transform" id="history-arrow"></i>
+                            </button>
+                            <div id="history-section" class="hidden border-t border-gray-100 bg-gray-50 p-3 space-y-1.5">
+                                <p class="text-center text-[10px] text-gray-400 py-1">কোনো রেকর্ড পাওয়া যায়নি।</p>
+                            </div>
+                        </div>
+
+                        <button onclick="handleLogout()" class="w-full bg-white p-3.5 rounded-xl shadow-sm flex items-center gap-3 text-left text-red-600 hover:bg-red-50 transition">
+                            <div class="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center"><i class="fa-solid fa-arrow-right-from-bracket text-xs"></i></div>
+                            <span class="font-bold text-xs">লগআউট (Logout)</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div> 
+
+            <!-- Bottom Nav -->
+            <div class="bg-white border-t flex justify-around py-3 px-2 pb-5 z-30 absolute bottom-0 left-0 right-0 w-full shrink-0 safe-pb shadow-lg">
+                <button onclick="navTo('page-home')" class="nav-btn text-rose-600 flex flex-col items-center flex-1 transition"><i class="fa-solid fa-house text-base mb-1"></i><span class="text-[9px]">হোম</span></button>
+                <button onclick="navTo('page-search')" class="nav-btn text-gray-400 flex flex-col items-center flex-1 transition"><i class="fa-solid fa-magnifying-glass text-base mb-1"></i><span class="text-[9px]">ডোনার লিস্ট</span></button>
+                <button onclick="navTo('page-request')" class="relative -top-5 bg-rose-600 text-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center border-4 border-white active:scale-90 transition shrink-0 z-30"><i class="fa-solid fa-plus text-lg"></i></button>
+                <button onclick="navTo('page-feed')" class="nav-btn text-gray-400 flex flex-col items-center flex-1 transition"><i class="fa-solid fa-rss text-base mb-1"></i><span class="text-[9px]">ফিড</span></button>
+                <button onclick="navTo('page-profile')" class="nav-btn text-gray-400 flex flex-col items-center flex-1 transition"><i class="fa-solid fa-user text-base mb-1"></i><span class="text-[9px]">প্রোফাইল</span></button>
+            </div>
+        </div>
+
+        <!-- DONOR DETAILS MODAL -->
+        <div id="donor-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" onclick="closeDonorModal()"></div>
+            <div class="absolute bottom-0 w-full bg-white rounded-t-[24px] shadow-2xl modal-enter">
+                <div class="p-5 relative max-w-md mx-auto">
+                    <button onclick="closeDonorModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-base bg-gray-100 w-7 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="text-center mb-5 mt-2">
+                        <div class="w-20 h-20 rounded-full bg-rose-50 mx-auto mb-2.5 border-2 border-white shadow flex items-center justify-center relative">
+                            <span id="modal-blood" class="text-2xl font-black text-rose-600">--</span>
+                            <div id="modal-status-dot" class="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                        </div>
+                        <h2 id="modal-name" class="text-lg font-bold text-gray-800">Donor Name</h2>
+                        <p id="modal-role" class="text-rose-500 text-[9px] font-bold uppercase tracking-widest">Active Donor</p>
+                        <p id="modal-status-text" class="text-green-600 text-xs font-semibold mt-1">Available Now</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-3.5 space-y-3 mb-5">
+                        <div class="flex items-center gap-2.5 border-b border-gray-155 pb-2.5">
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-rose-500 shadow-sm text-xs"><i class="fa-solid fa-location-dot"></i></div>
+                            <div><p class="text-[9px] text-gray-400 uppercase leading-none">District / Area</p><p id="modal-location" class="font-semibold text-xs text-gray-800">Dhaka</p></div>
+                        </div>
+                        <div class="flex items-center gap-2.5 border-b border-gray-155 pb-2.5">
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-rose-500 shadow-sm text-xs"><i class="fa-solid fa-cake-candles"></i></div>
+                            <div><p class="text-[9px] text-gray-400 uppercase leading-none">Age (বয়স)</p><p id="modal-age" class="font-semibold text-xs text-gray-800">Unspecified</p></div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-rose-500 shadow-sm text-xs"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div><p class="text-[9px] text-gray-400 uppercase leading-none">Last Donation (শেষ রক্তদান)</p><p id="modal-last-donation" class="font-semibold text-xs text-gray-800">Never / New Donor</p></div>
+                        </div>
+                    </div>
+                    <a id="modal-call-btn" href="#" class="w-full bg-rose-600 text-white py-3.5 rounded-xl font-bold shadow flex justify-center items-center gap-1.5 active:scale-95 transition hover:bg-rose-700 text-xs"><i class="fa-solid fa-phone"></i> সরাসরি কল করুন</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- POST DETAILS MODAL -->
+        <div id="request-modal" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" onclick="closeRequestModal()"></div>
+            <div class="absolute bottom-0 w-full bg-white rounded-t-[24px] shadow-2xl modal-enter">
+                <div class="p-5 relative max-w-md mx-auto">
+                    <button onclick="closeRequestModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-base bg-gray-100 w-7 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="mb-3.5">
+                         <span id="req-modal-badge" class="hidden bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded animate-pulse shadow-sm mb-1.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i>EMERGENCY</span>
+                        <div class="flex justify-between items-end">
+                            <div><h2 class="text-[10px] text-gray-400 leading-none">Blood Needed</h2><h1 id="req-modal-blood" class="text-3xl font-black text-rose-600 tracking-tight mt-0.5">AB+</h1></div>
+                            <div class="text-right"><p class="text-[9px] text-gray-400">Date needed</p><p id="req-modal-date" class="font-bold text-xs text-gray-800">--</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50 rounded-xl p-4 space-y-3 mb-5 border border-rose-100">
+                        <div><p class="text-[9px] text-rose-400 uppercase font-bold leading-none">Patient & Problem</p><h3 id="req-modal-patient" class="text-sm font-bold text-gray-800 mt-1">Patient Name</h3><p id="req-modal-problem" class="text-xs text-gray-600 italic">--</p></div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div><p class="text-[9px] text-rose-400 uppercase font-bold leading-none">Hospital</p><p id="req-modal-hospital" class="text-xs font-semibold text-gray-700 mt-0.5">Hospital Name</p></div>
+                            <div><p class="text-[9px] text-rose-400 uppercase font-bold leading-none">Location</p><p id="req-modal-location" class="text-xs font-semibold text-gray-700 mt-0.5">Dhaka</p></div>
+                        </div>
+                        <div id="req-modal-note-area" class="border-t border-rose-100 pt-2"><p class="text-[9px] text-rose-400 uppercase font-bold">Note</p><p id="req-modal-note" class="text-xs text-gray-600 mt-0.5">No additional details.</p></div>
+                    </div>
+                    <a id="req-modal-call" href="#" class="w-full bg-rose-600 text-white py-3 rounded-xl font-bold shadow flex justify-center items-center gap-1.5 active:scale-95 transition hover:bg-rose-700 text-xs"><i class="fa-solid fa-phone"></i> যোগাযোগ করুন</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- BENEFITS MODAL -->
+        <div id="benefits-modal" class="fixed inset-0 z-[70] hidden">
+            <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" onclick="closeModal('benefits-modal')"></div>
+            <div class="absolute bottom-0 w-full bg-white rounded-t-[24px] shadow-2xl modal-enter">
+                <div class="p-5 relative max-w-md mx-auto">
+                    <button onclick="closeModal('benefits-modal')" class="absolute top-4 right-4 text-gray-400 bg-gray-100 w-7 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <h2 class="text-base font-bold text-gray-800 mb-4 border-b pb-1.5">Benefits of Blood Donation</h2>
+                    <div class="space-y-3.5 text-xs text-gray-600">
+                        <div class="flex gap-2.5"><div class="text-green-500 text-base"><i class="fa-solid fa-heart-pulse"></i></div><p><strong>Heart Health:</strong> Regular blood donation helps maintain iron balance, reducing the risk of cardiovascular diseases.</p></div>
+                        <div class="flex gap-2.5"><div class="text-red-500 text-base"><i class="fa-solid fa-seedling"></i></div><p><strong>New Cell Production:</strong> After donation, your body produces fresh blood cells, keeping your immune system active.</p></div>
+                        <div class="flex gap-2.5"><div class="text-blue-500 text-base"><i class="fa-solid fa-weight-scale"></i></div><p><strong>Calorie Burn:</strong> Donating one pint of blood burns approximately 650 calories.</p></div>
+                        <div class="flex gap-2.5"><div class="text-purple-500 text-base"><i class="fa-solid fa-face-smile"></i></div><p><strong>Peace of Mind:</strong> The selflessness of saving a human life provides unique emotional and mental health benefits.</p></div>
+                    </div>
+                    <button onclick="closeModal('benefits-modal')" class="w-full bg-rose-600 text-white py-2.5 rounded-xl font-bold shadow mt-5 text-xs">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VOLUNTEERS/TEAM MODAL -->
+        <div id="team-modal" class="fixed inset-0 z-[70] hidden">
+            <div class="absolute inset-0 bg-black/40 backdrop-blur-xs" onclick="closeModal('team-modal')"></div>
+            <div class="absolute bottom-0 w-full bg-white rounded-t-[24px] shadow-2xl modal-enter">
+                <div class="p-5 relative max-w-md mx-auto">
+                    <button onclick="closeModal('team-modal')" class="absolute top-4 right-4 text-gray-400 bg-gray-100 w-7 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <h2 class="text-base font-bold text-gray-800 mb-4 text-center">Join Our Community</h2>
+                    
+                    <!-- Facebook Action Buttons -->
+                    <div class="space-y-2.5 mb-5">
+                        <a href="https://www.facebook.com/darkcyber24" target="_blank" class="flex items-center gap-3 bg-blue-600 text-white p-3 rounded-xl shadow-sm hover:bg-blue-700 transition">
+                            <i class="fa-brands fa-facebook text-xl"></i>
+                            <div class="text-left">
+                                <p class="text-[9px] opacity-80 leading-none font-medium">Follow Official Page</p>
+                                <p class="text-xs font-bold mt-1">DARK CYBER 24</p>
+                            </div>
+                        </a>
+                        <a href="https://facebook.com/groups/923823303634574/" target="_blank" class="flex items-center gap-3 bg-indigo-600 text-white p-3 rounded-xl shadow-sm hover:bg-indigo-700 transition">
+                            <i class="fa-solid fa-users text-lg"></i>
+                            <div class="text-left">
+                                <p class="text-[9px] opacity-80 leading-none font-medium">Join Community Group</p>
+                                <p class="text-xs font-bold mt-1">Facebook Support Group</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="border-t border-gray-100 pt-3.5">
+                        <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wide mb-2.5">Our Volunteers List</p>
+                        <div id="team-list" class="space-y-2.5 max-h-[30vh] overflow-y-auto pb-2">
+                            <!-- Dynamic Volunteer Members -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-4 py-2 rounded-lg shadow-lg text-xs opacity-0 transition-opacity z-[100] pointer-events-none text-center animate-pulse"></div>
+
+    <!-- FIREBASE MODULE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, getDoc, updateDoc, deleteDoc, query, where, orderBy, limit, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // --- FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwJ8FVpd9JRvEgXAab4ovZ0C-C63C5QVY",
+            authDomain: "faclink-9c05d.firebaseapp.com",
+            databaseURL: "https://faclink-9c05d-default-rtdb.firebaseio.com",
+            projectId: "faclink-9c05d",
+            storageBucket: "faclink-9c05d.firebasestorage.app",
+            messagingSenderId: "234279632608",
+            appId: "1:234279632608:web:6293973dcf3b5e1811da85",
+            measurementId: "G-8ER0QP0SQW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUserData = null;
+        window.currentSearchResults = [];
+        window.feedData = []; 
+        window.userRequestData = [];
+        window.allDonorsCached = []; 
+        
+        let isEditing = false;
+        let editingId = null;
+        let donorUnsubscribe = null; 
+
+        // 64 Districts template
+        const districtOptionsHTML = `
+            <optgroup label="Dhaka Division">
+                <option value="Dhaka">Dhaka</option>
+                <option value="Faridpur">Faridpur</option>
+                <option value="Gazipur">Gazipur</option>
+                <option value="Gopalganj">Gopalganj</option>
+                <option value="Kishoreganj">Kishoreganj</option>
+                <option value="Madaripur">Madaripur</option>
+                <option value="Manikganj">Manikganj</option>
+                <option value="Munshiganj">Munshiganj</option>
+                <option value="Narayanganj">Narayanganj</option>
+                <option value="Narsingdi">Narsingdi</option>
+                <option value="Rajbari">Rajbari</option>
+                <option value="Shariatpur">Shariatpur</option>
+                <option value="Tangail">Tangail</option>
+            </optgroup>
+            <optgroup label="Chattogram Division">
+                <option value="Bandarban">Bandarban</option>
+                <option value="Brahmanbaria">Brahmanbaria</option>
+                <option value="Chandpur">Chandpur</option>
+                <option value="Chattogram">Chattogram</option>
+                <option value="Comilla">Comilla</option>
+                <option value="Cox's Bazar">Cox's Bazar</option>
+                <option value="Feni">Feni</option>
+                <option value="Khagrachhari">Khagrachhari</option>
+                <option value="Lakshmipur">Lakshmipur</option>
+                <option value="Noakhali">Noakhali</option>
+                <option value="Rangamati">Rangamati</option>
+            </optgroup>
+            <optgroup label="Rajshahi Division">
+                <option value="Bogura">Bogura</option>
+                <option value="Chapainawabganj">Chapainawabganj</option>
+                <option value="Joypurhat">Joypurhat</option>
+                <option value="Naogaon">Naogaon</option>
+                <option value="Natore">Natore</option>
+                <option value="Pabna">Pabna</option>
+                <option value="Rajshahi">Rajshahi</option>
+                <option value="Sirajganj">Sirajganj</option>
+            </optgroup>
+            <optgroup label="Khulna Division">
+                <option value="Bagerhat">Bagerhat</option>
+                <option value="Chuadanga">Chuadanga</option>
+                <option value="Jashore">Jashore</option>
+                <option value="Jhenaidah">Jhenaidah</option>
+                <option value="Khulna">Khulna</option>
+                <option value="Kushtia">Kushtia</option>
+                <option value="Magura">Magura</option>
+                <option value="Meherpur">Meherpur</option>
+                <option value="Narail">Narail</option>
+                <option value="Satkhira">Satkhira</option>
+            </optgroup>
+            <optgroup label="Barishal Division">
+                <option value="Barguna">Barguna</option>
+                <option value="Barishal">Barishal</option>
+                <option value="Bhola">Bhola</option>
+                <option value="Jhalokati">Jhalokati</option>
+                <option value="Patuakhali">Patuakhali</option>
+                <option value="Pirojpur">Pirojpur</option>
+            </optgroup>
+            <optgroup label="Sylhet Division">
+                <option value="Habiganj">Habiganj</option>
+                <option value="Moulvibazar">Moulvibazar</option>
+                <option value="Sunamganj">Sunamganj</option>
+                <option value="Sylhet">Sylhet</option>
+            </optgroup>
+            <optgroup label="Rangpur Division">
+                <option value="Dinajpur">Dinajpur</option>
+                <option value="Gaibandha">Gaibandha</option>
+                <option value="Kurigram">Kurigram</option>
+                <option value="Lalmonirhat">Lalmonirhat</option>
+                <option value="Nilphamari">Nilphamari</option>
+                <option value="Panchagarh">Panchagarh</option>
+                <option value="Rangpur">Rangpur</option>
+                <option value="Thakurgaon">Thakurgaon</option>
+            </optgroup>
+            <optgroup label="Mymensingh Division">
+                <option value="Jamalpur">Jamalpur</option>
+                <option value="Mymensingh">Mymensingh</option>
+                <option value="Netrokona">Netrokona</option>
+                <option value="Sherpur">Sherpur</option>
+            </optgroup>
+        `;
+
+        function populateDistricts() {
+            const selects = document.querySelectorAll('.district-select');
+            selects.forEach(select => {
+                const defaultOption = select.firstElementChild; 
+                select.innerHTML = '';
+                select.appendChild(defaultOption);
+                select.insertAdjacentHTML('beforeend', districtOptionsHTML);
+            });
+        }
+        populateDistricts();
+
+        // Check if post is older than 24 hours (86,400,000 ms)
+        function isExpired(createdAt) {
+            if (!createdAt) return false;
+            let timeMs = 0;
+            if (typeof createdAt.toDate === 'function') {
+                timeMs = createdAt.toDate().getTime();
+            } else if (createdAt instanceof Date) {
+                timeMs = createdAt.getTime();
+            } else if (createdAt.seconds) {
+                timeMs = createdAt.seconds * 1000;
+            } else {
+                timeMs = new Date(createdAt).getTime();
+            }
+            return (Date.now() - timeMs) > 86400000; 
+        }
+
+        // --- ANDROID HARDWARE BACK BUTTON SYSTEM ---
+        window.addEventListener('load', () => {
+            history.pushState({ page: 'page-home' }, '');
+        });
+
+        window.addEventListener('popstate', (event) => {
+            history.pushState({ page: 'page-home' }, '');
+            
+            const activePage = getActivePage();
+            if (activePage !== 'page-home') {
+                navTo('page-home');
+                showToast("হোম পেজে ফিরে যাওয়া হয়েছে");
+            } else {
+                if (confirm("আপনি কি নিশ্চিতভাবে বের হতে চান?")) {
+                    navigator.app ? navigator.app.exitApp() : window.close();
+                }
+            }
+        });
+
+        function getActivePage() {
+            const pages = ['page-home', 'page-search', 'page-request', 'page-feed', 'page-profile', 'page-notifications'];
+            for(let p of pages) {
+                const el = document.getElementById(p);
+                if (el && !el.classList.contains('hidden')) return p;
+            }
+            return 'page-home';
+        }
+
+        // --- STABLE BOOTLOADER INTERNET VALIDATOR ---
+        // Exactly 2-second check logic on boot. If internet works, transitions. Else, presents error.
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (navigator.onLine) {
+                    onAuthStateChanged(auth, async (user) => {
+                        const splash = document.getElementById('splash');
+                        if (user) {
+                            const docRef = doc(db, "users", user.uid);
+                            try {
+                                const docSnap = await getDoc(docRef);
+                                if (docSnap.exists()) {
+                                    currentUserData = docSnap.data();
+                                    showMainApp();
+                                } else {
+                                    clearSessionAndSignOut();
+                                }
+                            } catch (e) {
+                                clearSessionAndSignOut();
+                            }
+                        } else {
+                            document.getElementById('auth-page').classList.remove('hidden');
+                            document.getElementById('auth-page').classList.add('flex');
+                            document.getElementById('main-app').classList.add('hidden');
+                            document.getElementById('main-app').classList.remove('flex');
+                        }
+                        splash.style.opacity = '0';
+                        setTimeout(() => splash.style.display = 'none', 300);
+                    });
+                } else {
+                    document.getElementById('splash-spinner').style.display = 'none';
+                    document.getElementById('connection-error').classList.remove('hidden');
+                }
+            }, 2000); 
+        });
+
+        function clearSessionAndSignOut() {
+             signOut(auth).then(() => {
+                 document.getElementById('auth-page').classList.remove('hidden');
+                 document.getElementById('auth-page').classList.add('flex');
+                 document.getElementById('main-app').classList.add('hidden');
+             });
+        }
+
+        // --- NAVIGATION ---
+        window.navTo = (pageId) => {
+            const pages = ['page-home', 'page-search', 'page-request', 'page-feed', 'page-profile', 'page-notifications'];
+            pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            if(pageId === 'page-profile' || pageId === 'page-search') {
+                document.getElementById('global-header').classList.add('hidden');
+            } else {
+                document.getElementById('global-header').classList.remove('hidden');
+            }
+
+            if(pageId === 'page-feed') loadGlobalRequests();
+            if(pageId === 'page-search') setupRealtimeDonorListener(); 
+            if(pageId === 'page-notifications') markNotificationsAsSeen();
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.replace('text-rose-600', 'text-gray-400'));
+            
+            const btnMap = { 'page-home': 0, 'page-search': 1, 'page-feed': 2, 'page-profile': 3 };
+            const btns = document.querySelectorAll('.nav-btn');
+            
+            if(btnMap[pageId] !== undefined && btns[btnMap[pageId]]) {
+                btns[btnMap[pageId]].classList.replace('text-gray-400', 'text-rose-600');
+            }
+        }
+
+        window.navToMyRequests = () => {
+            navTo('page-request');
+            setTimeout(() => {
+                switchReqTab('all');
+            }, 50);
+        }
+        
+        window.openModal = (modalId) => {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        window.closeModal = (modalId) => {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // --- VOLUNTEERS PORTAL ---
+        window.openTeamModal = async () => {
+            document.getElementById('team-modal').classList.remove('hidden');
+            const list = document.getElementById('team-list');
+            list.innerHTML = '<div class="text-center py-4"><div class="loader inline-block"></div></div>';
+            
+            try {
+                const snapshot = await getDocs(collection(db, "team"));
+                if(snapshot.empty) {
+                    list.innerHTML = "<p class='text-center text-gray-400 text-xs py-2'>No active volunteers registered.</p>";
+                    return;
+                }
+                
+                let html = "";
+                snapshot.forEach(doc => {
+                    const m = doc.data();
+                    html += `
+                        <div class="flex items-center gap-3 bg-gray-50 p-2 rounded-xl">
+                            <div class="w-10 h-10 rounded-full bg-white border border-gray-155 overflow-hidden flex items-center justify-center">
+                                ${m.image ? `<img src="${m.image}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-user text-gray-400 text-sm"></i>`}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">${m.name}</h4>
+                                <p class="text-[9px] text-rose-500 font-semibold uppercase leading-tight">${m.role}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                list.innerHTML = html;
+            } catch (e) {
+                console.error(e);
+                list.innerHTML = "<p class='text-center text-red-400 text-[10px] py-2'>Error loading list.</p>";
+            }
+        }
+
+        // --- DETAILS DISPLAY MODAL ---
+        window.openDonorModal = (index) => {
+            const user = window.currentSearchResults[index];
+            if(!user) return;
+
+            document.getElementById('modal-name').innerText = user.name;
+            document.getElementById('modal-blood').innerText = user.blood;
+            document.getElementById('modal-location').innerText = user.district || "Unknown";
+            document.getElementById('modal-age').innerText = user.age ? `${user.age} Years` : "Unspecified";
+            
+            let lastDonStr = "Never / New Donor";
+            if (user.lastDonation) {
+                lastDonStr = new Date(user.lastDonation).toLocaleDateString('en-GB');
+            }
+            document.getElementById('modal-last-donation').innerText = lastDonStr;
+            document.getElementById('modal-call-btn').href = `tel:${user.phone}`;
+            
+            const statusDot = document.getElementById('modal-status-dot');
+            const statusText = document.getElementById('modal-status-text');
+            
+            if(user.available) {
+                statusDot.className = "absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full";
+                if(statusText) {
+                    statusText.innerText = "Available Now";
+                    statusText.className = "text-green-650 text-xs font-semibold mt-1";
+                }
+            } else {
+                statusDot.className = "absolute bottom-1 right-1 w-4 h-4 bg-gray-400 border-2 border-white rounded-full";
+                if(statusText) {
+                    statusText.innerText = "Not Available";
+                    statusText.className = "text-gray-400 text-xs font-semibold mt-1";
+                }
+            }
+            document.getElementById('donor-modal').classList.remove('hidden');
+        }
+
+        window.closeDonorModal = () => {
+            document.getElementById('donor-modal').classList.add('hidden');
+        }
+
+        window.openRequestModal = (index, isFeed = true) => {
+            const req = isFeed ? window.feedData[index] : window.userRequestData[index];
+            if(!req) return;
+
+            document.getElementById('req-modal-blood').innerText = req.blood;
+            document.getElementById('req-modal-patient').innerText = req.patient;
+            document.getElementById('req-modal-problem').innerText = req.problem || "No details provided";
+            document.getElementById('req-modal-hospital').innerText = req.hospital;
+            document.getElementById('req-modal-location').innerText = req.location;
+            document.getElementById('req-modal-note').innerText = req.note || "No additional note.";
+            document.getElementById('req-modal-call').href = `tel:${req.phone}`;
+
+            const badge = document.getElementById('req-modal-badge');
+            if(req.isEmergency) {
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-block');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-block');
+            }
+
+            let dateStr = "Urgent";
+            if (req.date) {
+                dateStr = new Date(req.date).toLocaleDateString('en-GB');
+            }
+            document.getElementById('req-modal-date').innerText = dateStr;
+            document.getElementById('request-modal').classList.remove('hidden');
+        }
+
+        window.closeRequestModal = () => {
+             document.getElementById('request-modal').classList.add('hidden');
+        }
+
+        window.switchReqTab = (tab) => {
+            const newView = document.getElementById('view-req-new');
+            const allView = document.getElementById('view-req-all');
+            const newTab = document.getElementById('tab-req-new');
+            const allTab = document.getElementById('tab-req-all');
+
+            if (tab === 'new') {
+                newView.classList.remove('hidden');
+                allView.classList.add('hidden');
+                newTab.classList.add('bg-white', 'text-rose-600', 'shadow');
+                newTab.classList.remove('text-gray-500');
+                allTab.classList.remove('bg-white', 'text-rose-600', 'shadow');
+                allTab.classList.add('text-gray-500');
+            } else {
+                cancelEdit(); 
+                newView.classList.add('hidden');
+                allView.classList.remove('hidden');
+                allTab.classList.add('bg-white', 'text-rose-600', 'shadow');
+                allTab.classList.remove('text-gray-500');
+                newTab.classList.remove('bg-white', 'text-rose-600', 'shadow');
+                newTab.classList.add('text-gray-500');
+                loadUserRequests(); 
+            }
+        }
+
+        window.cancelEdit = () => {
+            isEditing = false;
+            editingId = null;
+            document.getElementById('edit-mode-banner').classList.add('hidden');
+            document.getElementById('btn-post-text').innerText = "আবেদন পোস্ট করুন";
+            
+            document.getElementById('req-patient').value = "";
+            document.getElementById('req-problem').value = "";
+            document.getElementById('req-hospital').value = "";
+            document.getElementById('req-blood').value = "A+";
+            document.getElementById('req-date').value = "";
+            document.getElementById('req-location').selectedIndex = 0;
+            document.getElementById('req-phone').value = "";
+            document.getElementById('req-note').value = ""; 
+            document.getElementById('req-emergency').checked = false;
+        }
+
+        window.prepareEdit = (index) => {
+            const req = window.userRequestData[index];
+            if(!req) return;
+
+            isEditing = true;
+            editingId = req.id; 
+
+            switchReqTab('new');
+
+            document.getElementById('req-patient').value = req.patient;
+            document.getElementById('req-problem').value = req.problem;
+            document.getElementById('req-hospital').value = req.hospital;
+            document.getElementById('req-blood').value = req.blood;
+            document.getElementById('req-date').value = req.date;
+            document.getElementById('req-location').value = req.location;
+            document.getElementById('req-phone').value = req.phone;
+            document.getElementById('req-note').value = req.note;
+            document.getElementById('req-emergency').checked = req.isEmergency;
+
+            document.getElementById('edit-mode-banner').classList.remove('hidden');
+            document.getElementById('btn-post-text').innerText = "আবেদন আপডেট করুন";
+        }
+
+        window.deleteRequest = async (index) => {
+            const req = window.userRequestData[index];
+            if(!req) return;
+            
+            if(confirm("আপনি কি নিশ্চিতভাবে এই রক্তের আবেদনটি মুছে ফেলতে চান?")) {
+                try {
+                    await deleteDoc(doc(db, "requests", req.id));
+                    showToast("রক্তের আবেদন মুছে ফেলা হয়েছে");
+                    loadUserRequests();
+                } catch (e) {
+                    showToast("মুছে ফেলতে ব্যর্থ হয়েছে");
+                    console.error(e);
+                }
+            }
+        }
+
+        // --- AUTHENTICATION MODULE ---
+        window.showAuthForm = (type) => {
+            if(type === 'login') {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('register-form').classList.add('hidden');
+                document.getElementById('tab-login').classList.add('bg-white', 'shadow', 'text-rose-600');
+                document.getElementById('tab-register').classList.remove('bg-white', 'shadow', 'text-rose-600');
+                document.getElementById('tab-register').classList.add('text-gray-500');
+            } else {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('register-form').classList.remove('hidden');
+                document.getElementById('tab-register').classList.add('bg-white', 'shadow', 'text-rose-600');
+                document.getElementById('tab-login').classList.remove('bg-white', 'shadow', 'text-rose-600');
+                document.getElementById('tab-login').classList.add('text-gray-500');
+            }
+        }
+
+        window.handleRegister = async () => {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const pass = document.getElementById('reg-pass').value;
+            const blood = document.getElementById('reg-blood').value;
+            const role = document.getElementById('reg-role').value;
+            const district = document.getElementById('reg-district').value;
+            const age = document.getElementById('reg-age').value;
+
+            if(!name || !email || !pass || !blood || !district || !age) { showToast("সবগুলো ঘর পূরণ করুন"); return; }
+            toggleLoader('reg', true);
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+                const user = userCredential.user;
+                await setDoc(doc(db, "users", user.uid), {
+                    name, email, phone, blood, role, district, age: parseInt(age),
+                    uid: user.uid,
+                    available: true,
+                    donationCount: 0,
+                    lastDonation: "",
+                    createdAt: new Date()
+                });
+                showToast("নিবন্ধন সফল হয়েছে!");
+            } catch (error) {
+                showToast(error.message);
+                toggleLoader('reg', false);
+            }
+        }
+
+        window.handleLogin = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            if(!email || !pass) { showToast("ইমেইল ও পাসওয়ার্ড প্রদান করুন"); return; }
+            toggleLoader('login', true);
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                showToast("লগইন সফল হয়েছে");
+            } catch (error) {
+                showToast("ভুল ইমেইল অথবা পাসওয়ার্ড");
+                toggleLoader('login', false);
+            }
+        }
+
+        window.handleLogout = () => {
+            if(confirm("আপনি কি নিশ্চিতভাবে লগআউট করতে চান?")) {
+                showToast("সাফল্যের সাথে লগআউট করা হচ্ছে। ভালো থাকুন!");
+                setTimeout(() => {
+                    if(donorUnsubscribe) donorUnsubscribe(); 
+                    signOut(auth).then(() => { location.reload(); });
+                }, 1200);
+            }
+        }
+
+        function showMainApp() {
+            document.getElementById('auth-page').classList.add('hidden');
+            document.getElementById('auth-page').classList.remove('flex');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('flex');
+            
+            if(currentUserData.name) document.getElementById('user-name-display').innerText = currentUserData.name.split(' ')[0];
+            
+            loadProfile();
+            loadGlobalRequests();
+            setupNotifications(); 
+            navTo('page-home');
+        }
+
+        // --- SUBMIT REQUEST CORE COMPONENT ---
+        window.submitRequest = async () => {
+            const patient = document.getElementById('req-patient').value;
+            const problem = document.getElementById('req-problem').value; 
+            const hospital = document.getElementById('req-hospital').value;
+            const blood = document.getElementById('req-blood').value;
+            const date = document.getElementById('req-date').value;
+            const loc = document.getElementById('req-location').value;
+            const phone = document.getElementById('req-phone').value;
+            const note = document.getElementById('req-note').value; 
+            const isEmergency = document.getElementById('req-emergency').checked;
+
+            if(!patient || !problem || !loc || !phone) { showToast("তারকাচিহ্নিত ঘরগুলো অবশ্যই পূরণ করুন"); return; }
+            toggleLoader('post', true);
+
+            const requestData = {
+                patient, problem, hospital, blood, date, location: loc, phone, note,
+                isEmergency: isEmergency,
+                status: 'active'
+            };
+
+            try {
+                if (isEditing && editingId) {
+                    await updateDoc(doc(db, "requests", editingId), requestData);
+                    showToast("আবেদন সফলভাবে আপডেট হয়েছে!");
+                } else {
+                    requestData.createdBy = auth.currentUser.uid;
+                    requestData.createdAt = new Date();
+                    await addDoc(collection(db, "requests"), requestData);
+                    showToast("রক্তের আবেদন পোস্ট করা হয়েছে!");
+                }
+                
+                cancelEdit();
+                switchReqTab('all');
+            } catch (e) {
+                showToast("সংযোগ ব্যর্থ হয়েছে");
+                console.error(e);
+            }
+            toggleLoader('post', false);
+        }
+
+        // --- REALTIME DYNAMIC ACTIVE DONORS ---
+        window.setupRealtimeDonorListener = () => {
+            if (donorUnsubscribe) return; 
+            
+            const list = document.getElementById('donors-list');
+            const statsDiv = document.getElementById('search-stats');
+            list.innerHTML = '<div class="text-center mt-20"><div class="loader inline-block border-rose-600"></div><p class="text-gray-500 mt-2 text-xs font-semibold">ডোনার তালিকা লোড হচ্ছে...</p></div>';
+
+            const q = query(collection(db, "users"), where("role", "==", "donor"));
+
+            donorUnsubscribe = onSnapshot(q, (snapshot) => {
+                window.allDonorsCached = [];
+                snapshot.forEach(doc => {
+                    window.allDonorsCached.push(doc.data());
+                });
+                applyLocalDonorFilters(); 
+            }, (error) => {
+                console.error("Donor sync failure", error);
+            });
+        }
+
+        // ULTRA-FAST IN-MEMORY FILTER PROCESSOR (Saves 100% server load)
+        window.applyLocalDonorFilters = () => {
+            const searchText = document.getElementById('search-text').value.toLowerCase().trim();
+            const blood = document.getElementById('search-blood').value;
+            const district = document.getElementById('search-district').value;
+            const list = document.getElementById('donors-list');
+            const statsDiv = document.getElementById('search-stats');
+
+            let filtered = [];
+            let availableCount = 0;
+
+            window.allDonorsCached.forEach(u => {
+                if(blood !== "All" && u.blood !== blood) return;
+                if(district && u.district !== district) return;
+                
+                if(searchText) {
+                    const matchName = u.name ? u.name.toLowerCase().includes(searchText) : false;
+                    const matchPhone = u.phone ? u.phone.includes(searchText) : false;
+                    const matchLoc = u.district ? u.district.toLowerCase().includes(searchText) : false;
+                    if(!matchName && !matchPhone && !matchLoc) return;
+                }
+                filtered.push(u);
+                if(u.available) availableCount++;
+            });
+
+            window.currentSearchResults = filtered;
+            document.getElementById('total-found').innerText = filtered.length;
+            document.getElementById('total-available').innerText = availableCount;
+            statsDiv.classList.remove('hidden');
+
+            list.innerHTML = "";
+            
+            if(filtered.length === 0) {
+                list.innerHTML = `<div class="text-center mt-10"><i class="fa-regular fa-face-frown text-3xl text-gray-300 mb-3.5"></i><p class="text-gray-400 text-xs">কোনো রক্তদাতা পাওয়া যায়নি।</p></div>`;
+                return;
+            }
+
+            filtered.forEach((u, index) => {
+                const bloodColorClass = getBloodColorClass(u.blood); 
+                const statusBadge = u.available 
+                    ? `<span class="bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5 w-fit"><i class="fa-solid fa-check text-[7px]"></i> Available</span>` 
+                    : `<span class="bg-gray-300 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full w-fit">Unavailable</span>`;
+
+                let donationDateStr = "Never / New Donor";
+                if(u.lastDonation) {
+                    donationDateStr = new Date(u.lastDonation).toLocaleDateString('en-GB');
+                }
+
+                list.innerHTML += `
+                <div onclick="openDonorModal(${index})" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-2 relative overflow-hidden transition-all hover:shadow-md cursor-pointer active:scale-[0.99] w-full">
+                    <div class="flex items-center justify-between w-full">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full bg-slate-100 border-2 border-white shadow-xs flex items-center justify-center overflow-hidden shrink-0">
+                                <i class="fa-solid fa-user text-gray-400 text-lg"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <h4 class="font-bold text-gray-800 text-sm leading-tight">${u.name}</h4>
+                                <p class="text-[10px] text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${u.district || 'Not Specified'}</p>
+                            </div>
+                        </div>
+                        <div class="${bloodColorClass} text-white text-xs font-black px-3 py-1 rounded-lg shadow-sm shrink-0">${u.blood}</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-2 mt-1 border-t border-b border-slate-50 py-2 text-[10px] text-gray-500">
+                        <div><span class="font-medium text-gray-450 block">Age (বয়স):</span><span class="font-bold text-gray-700">${u.age ? u.age + ' Years' : 'Unspecified'}</span></div>
+                        <div><span class="font-medium text-gray-450 block">Last Donated (শেষ দান):</span><span class="font-bold text-gray-700">${donationDateStr}</span></div>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-1">
+                        ${statusBadge}
+                        <a href="tel:${u.phone}" onclick="event.stopPropagation()" class="flex items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white px-3.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition">
+                           <i class="fa-solid fa-phone"></i> সরাসরি কল
+                        </a>
+                    </div>
+                </div>`;
+            });
+        }
+
+        // --- GLOBAL REQUEST FEED LOADER ---
+        async function loadGlobalRequests() {
+            const feedList = document.getElementById('feed-list');
+            const q = query(collection(db, "requests"), where("status", "==", "active"), limit(50));
+            
+            try {
+                const snapshot = await getDocs(q);
+                let requests = [];
+                
+                snapshot.forEach(doc => { 
+                    const r = doc.data();
+                    if (!isExpired(r.createdAt)) {
+                        requests.push(r);
+                    }
+                });
+
+                requests.sort((a, b) => {
+                    const timeA = a.createdAt?.seconds || 0;
+                    const timeB = b.createdAt?.seconds || 0;
+                    return timeB - timeA;
+                });
+
+                window.feedData = requests;
+                let html = "";
+                requests.forEach((req, index) => {
+                    html += generateRequestCard(req, index);
+                });
+                
+                if(html === "") html = "<p class='text-center text-gray-400 py-6 text-xs'>গত ২৪ ঘন্টার মাঝে কোনো রক্তদানের আবেদন করা হয়নি।</p>";
+                if(feedList) feedList.innerHTML = html;
+            } catch (e) { 
+                console.error("Feed error", e);
+                if(feedList) feedList.innerHTML = "<p class='text-center text-red-400 py-6 text-xs'>Database sync error.</p>";
+            }
+        }
+
+        // --- PERSONAL USER REQUESTS LOADER ---
+        async function loadUserRequests() {
+            const myReqList = document.getElementById('all-requests-list-view');
+            myReqList.innerHTML = '<p class="text-center text-gray-400 mt-10 text-xs">লোড হচ্ছে...</p>';
+
+            try {
+                const q = query(collection(db, "requests"), where("createdBy", "==", auth.currentUser.uid));
+                const snapshot = await getDocs(q);
+                
+                let requests = [];
+                snapshot.forEach(doc => { 
+                     const req = doc.data();
+                     req.id = doc.id;
+                     requests.push(req);
+                });
+
+                requests.sort((a, b) => {
+                    const timeA = a.createdAt?.seconds || 0;
+                    const timeB = b.createdAt?.seconds || 0;
+                    return timeB - timeA;
+                });
+
+                window.userRequestData = requests;
+                let html = "";
+                
+                requests.forEach((req, index) => {
+                     html += generateRequestCard(req, index, true);
+                });
+                
+                if(html === "") html = "<p class='text-center text-gray-400 py-10 text-xs'>আপনার রক্তের কোনো আবেদন রেকর্ড করা নেই।</p>";
+                myReqList.innerHTML = html;
+            } catch (e) { 
+                console.error(e);
+                myReqList.innerHTML = "<p class='text-center text-red-400 py-10 text-xs'>Failed to load data.</p>";
+            }
+        }
+
+        // --- DYNAMIC CARD GENERATOR FOR FEEDS ---
+        function generateRequestCard(req, index, isMyReq = false) {
+            const emergencyBadge = req.isEmergency ? `<span class="bg-red-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full animate-pulse"><i class="fa-solid fa-circle-exclamation"></i> জরুরী</span>` : '';
+            const actionBtn = isMyReq ? `
+                <div class="flex gap-2 mt-2" onclick="event.stopPropagation()">
+                    <button onclick="prepareEdit(${index})" class="flex-1 bg-slate-100 text-slate-700 hover:bg-slate-200 py-1.5 rounded-lg text-[10px] font-bold transition"><i class="fa-solid fa-pen-to-square"></i> এডিট</button>
+                    <button onclick="deleteRequest(${index})" class="flex-1 bg-red-50 text-red-600 hover:bg-red-100 py-1.5 rounded-lg text-[10px] font-bold transition"><i class="fa-solid fa-trash"></i> মুছুন</button>
+                </div>
+            ` : `
+                <a href="tel:${req.phone}" onclick="event.stopPropagation()" class="w-full mt-2.5 bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl font-bold flex justify-center items-center gap-1.5 transition text-[11px]">
+                    <i class="fa-solid fa-phone"></i> যোগাযোগ করুন
+                </a>
+            `;
+
+            let dateStr = "Urgent";
+            if (req.date) {
+                dateStr = new Date(req.date).toLocaleDateString('en-GB');
+            }
+
+            return `
+            <div onclick="openRequestModal(${index}, ${!isMyReq})" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden transition hover:shadow-md cursor-pointer w-full">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-9 h-9 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 font-black text-sm shrink-0">
+                            ${req.blood}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-xs">${req.patient}</h4>
+                            <p class="text-[9px] text-gray-400">সমস্যা: ${req.problem || 'N/A'}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1">
+                        ${emergencyBadge}
+                        <span class="text-[9px] text-slate-500 font-medium">প্রয়োজন: ${dateStr}</span>
+                    </div>
+                </div>
+                <div class="text-[10px] text-slate-600 space-y-1 border-t border-slate-50 pt-2">
+                    <p><i class="fa-solid fa-hospital text-rose-500 mr-1.5 text-[9px]"></i>${req.hospital}</p>
+                    <p><i class="fa-solid fa-location-dot text-rose-500 mr-1.5 text-[9px]"></i>${req.location}</p>
+                    ${req.note ? `<p class="text-slate-400 italic text-[9px] mt-1">"${req.note}"</p>` : ''}
+                </div>
+                ${actionBtn}
+            </div>`;
+        }
+        window.generateRequestCard = generateRequestCard;
+
+        // --- BLOOD GROUP TAILWIND COLORS ---
+        function getBloodColorClass(blood) {
+            const colors = {
+                'A+': 'bg-red-600', 'A-': 'bg-red-500',
+                'B+': 'bg-rose-600', 'B-': 'bg-rose-500',
+                'O+': 'bg-red-700', 'O-': 'bg-red-650',
+                'AB+': 'bg-pink-600', 'AB-': 'bg-pink-500'
+            };
+            return colors[blood] || 'bg-red-600';
+        }
+        window.getBloodColorClass = getBloodColorClass;
+
+        // --- BROADCAST ALERTS BROADCASTER ---
+        function setupNotifications() {
+            const q = query(
+                collection(db, "requests"), 
+                where("status", "==", "active"),
+                limit(30)
+            );
+
+            onSnapshot(q, (snapshot) => {
+                const notifList = document.getElementById('notification-list');
+                const badge = document.getElementById('notif-badge');
+                let html = "";
+                let hasNew = false;
+                const lastSeenTime = localStorage.getItem('lastSeenNotif') || 0;
+
+                let tempReqs = [];
+                snapshot.forEach(doc => {
+                    const req = doc.data();
+                    if (req.createdBy !== auth.currentUser.uid && !isExpired(req.createdAt)) {
+                        tempReqs.push(req);
+                    }
+                });
+
+                tempReqs.sort((a, b) => {
+                    const timeA = a.createdAt?.seconds || 0;
+                    const timeB = b.createdAt?.seconds || 0;
+                    return timeB - timeA;
+                });
+
+                if (tempReqs.length === 0) {
+                    notifList.innerHTML = "<p class='text-center text-gray-400 mt-10 text-xs'>গত ২৪ ঘন্টার মাঝে কোনো রক্তের আবেদন করা হয়নি।</p>";
+                    return;
+                }
+
+                tempReqs.forEach(req => {
+                    let time = req.createdAt?.seconds * 1000 || Date.now();
+                    if (time > lastSeenTime) hasNew = true;
+
+                    const timeStr = req.createdAt ? new Date(req.createdAt.seconds * 1000).toLocaleString('en-GB') : 'Recent';
+                    
+                    html += `
+                    <div class="bg-white p-3.5 rounded-xl shadow-xs border-l-4 border-rose-500 mb-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-xs">জরুরী রক্ত প্রয়োজন: ${req.blood}</h4>
+                                <p class="text-[11px] text-gray-500 mt-0.5">স্থান: ${req.hospital}, ${req.location}</p>
+                                <p class="text-[9px] text-gray-400 mt-1">${timeStr}</p>
+                            </div>
+                            <a href="tel:${req.phone}" class="bg-green-500 text-white w-7 h-7 rounded-full flex items-center justify-center shadow-xs">
+                                <i class="fa-solid fa-phone text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>`;
+                });
+
+                notifList.innerHTML = html;
+
+                if (hasNew) {
+                    badge.classList.remove('hidden');
+                }
+            });
+        }
+
+        window.markNotificationsAsSeen = () => {
+            document.getElementById('notif-badge').classList.add('hidden');
+            localStorage.setItem('lastSeenNotif', Date.now());
+        }
+
+        // --- PROFILE CONTROL ---
+        function loadProfile() {
+            if(!currentUserData) return;
+            document.getElementById('profile-name').innerText = currentUserData.name;
+            document.getElementById('profile-district').innerText = currentUserData.district || 'District N/A';
+            document.getElementById('profile-bg').innerText = currentUserData.blood;
+            document.getElementById('profile-role').innerText = currentUserData.role || 'Member';
+            document.getElementById('profile-donations-count').innerText = currentUserData.donationCount || 0;
+
+            const statusText = document.getElementById('status-text');
+            if(currentUserData.available) {
+                statusText.innerText = "Active";
+                statusText.className = "text-base font-bold text-green-600";
+            } else {
+                statusText.innerText = "Inactive";
+                statusText.className = "text-base font-bold text-gray-400";
+            }
+            document.getElementById('toggle-availability').checked = currentUserData.available === true;
+
+            document.getElementById('profile-edit-blood').value = currentUserData.blood || 'A+';
+            document.getElementById('profile-edit-age').value = currentUserData.age || '';
+            document.getElementById('profile-edit-district').value = currentUserData.district || '';
+            document.getElementById('profile-edit-lastdate').value = currentUserData.lastDonation || '';
+        }
+
+        window.updateProfileData = async () => {
+            const blood = document.getElementById('profile-edit-blood').value;
+            const age = document.getElementById('profile-edit-age').value;
+            const district = document.getElementById('profile-edit-district').value;
+            const lastDonation = document.getElementById('profile-edit-lastdate').value;
+
+            if(!age || !district) {
+                showToast("বয়স এবং জেলা সিলেক্ট করুন");
+                return;
+            }
+
+            try {
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                await updateDoc(userRef, {
+                    blood: blood,
+                    age: parseInt(age),
+                    district: district,
+                    lastDonation: lastDonation
+                });
+
+                currentUserData.blood = blood;
+                currentUserData.age = parseInt(age);
+                currentUserData.district = district;
+                currentUserData.lastDonation = lastDonation;
+
+                showToast("প্রোফাইল সফলভাবে আপডেট হয়েছে!");
+                loadProfile();
+            } catch (e) {
+                console.error(e);
+                showToast("আপডেট করতে ব্যর্থ হয়েছে");
+            }
+        }
+
+        window.toggleAvailability = async () => {
+            const toggle = document.getElementById('toggle-availability');
+            const statusText = document.getElementById('status-text');
+            const isAvailable = toggle.checked;
+            
+            if(isAvailable) {
+                statusText.innerText = "Active";
+                statusText.className = "text-base font-bold text-green-600";
+            } else {
+                statusText.innerText = "Inactive";
+                statusText.className = "text-base font-bold text-gray-400";
+            }
+
+            try {
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                await updateDoc(userRef, { available: isAvailable });
+                currentUserData.available = isAvailable;
+                showToast(isAvailable ? "রক্তদানে প্রস্তুত" : "রক্তদানে অক্ষম");
+            } catch (e) {
+                toggle.checked = !isAvailable;
+                showToast("সংযোগ ব্যর্থ হয়েছে");
+            }
+        }
+
+        window.toggleHistory = async () => {
+            const section = document.getElementById('history-section');
+            const arrow = document.getElementById('history-arrow');
+            
+            if (section.classList.contains('hidden')) {
+                section.classList.remove('hidden');
+                arrow.classList.add('rotate-90');
+
+                section.innerHTML = '<div class="text-center py-2"><div class="loader inline-block w-4 h-4"></div></div>';
+                
+                try {
+                    const q = query(collection(db, "donations"), where("donorId", "==", auth.currentUser.uid));
+                    const snapshot = await getDocs(q);
+                    
+                    let history = [];
+                    snapshot.forEach(doc => history.push(doc.data()));
+                    
+                    history.sort((a,b) => (b.date?.seconds || 0) - (a.date?.seconds || 0));
+                    
+                    if(history.length === 0) {
+                        section.innerHTML = '<p class="text-center text-[10px] text-gray-400 py-1">ইতিহাসে কোনো রেকর্ড নেই।</p>';
+                        return;
+                    }
+
+                    let html = "";
+                    history.forEach(h => {
+                        const dateStr = h.date ? new Date(h.date.seconds * 1000).toLocaleDateString() : 'N/A';
+                        html += `
+                        <div class="flex justify-between items-center bg-white p-2 rounded border border-gray-100 mb-1">
+                            <div>
+                                <p class="text-[11px] font-bold text-gray-700 leading-tight">Patient: ${h.patient}</p>
+                                <p class="text-[9px] text-gray-400">${dateStr}</p>
+                            </div>
+                            <div class="text-green-500 text-xs"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>`;
+                    });
+                    section.innerHTML = html;
+
+                } catch (e) {
+                    console.error(e);
+                    section.innerHTML = '<p class="text-center text-[10px] text-red-400 py-1">Load failure. Try again.</p>';
+                }
+
+            } else {
+                section.classList.add('hidden');
+                arrow.classList.remove('rotate-90');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => toast.style.opacity = '0', 2500);
+        }
+
+        function toggleLoader(idPrefix, isLoading) {
+            const loader = document.getElementById(idPrefix + '-loader');
+            const btnText = document.querySelector(`#btn-${idPrefix} span`);
+            if(isLoading) {
+                if(loader) loader.style.display = 'block';
+                if(btnText) btnText.style.display = 'none';
+            } else {
+                if(loader) loader.style.display = 'none';
+                if(btnText) btnText.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
